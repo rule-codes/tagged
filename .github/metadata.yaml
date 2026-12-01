@@ -1,0 +1,10 @@
+description: "Phantom-typed value wrappers for zero-cost type safety in Swift."
+topics:
+  - primitives
+  - tagged
+  - phantom-types
+  - type-safety
+homepage: "https://rule.codes"
+readme:
+  family: E
+layer: atoms
