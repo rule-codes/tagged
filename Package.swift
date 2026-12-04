@@ -13,8 +13,6 @@ let package = Package(
     ],
     products: [
         .library(name: "Tagged", targets: ["Tagged"]),
-
-        .library(name: "Tagged Foundation Integration", targets: ["Tagged Foundation Integration"]),
         .library(name: "Tagged Test Support", targets: ["Tagged Test Support"]),
     ],
     dependencies: [
@@ -32,20 +30,11 @@ let package = Package(
             ],
             path: "Sources/Tagged"
         ),
-
-        .target(
-            name: "Tagged Foundation Integration",
-            dependencies: [
-                .target(name: "Tagged")
-            ],
-            path: "Sources/Tagged Foundation Integration"
-        ),
         .target(
             name: "Tagged Test Support",
             dependencies: [
                 .target(name: "Tagged"),
                 .product(name: "Carrier Test Support", package: "carrier"),
-                .product(name: "Carrier", package: "carrier"),
             ],
             path: "Tests/Support"
         ),
@@ -55,7 +44,6 @@ let package = Package(
                 .target(name: "Tagged"),
                 .target(name: "Tagged Test Support"),
                 .product(name: "Carrier", package: "carrier"),
-                .target(name: "Tagged Foundation Integration"),
             ],
             path: "Tests/Tagged Tests"
         ),
