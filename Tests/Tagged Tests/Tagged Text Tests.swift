@@ -1,8 +1,6 @@
 import Tagged
 import Testing
 
-@testable import Tagged
-
 private enum Tag1 {}
 private enum Tag2 {}
 
