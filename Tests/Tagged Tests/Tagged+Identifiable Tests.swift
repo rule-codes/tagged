@@ -80,7 +80,7 @@ extension `Tagged+Identifiable Tests`.`Tagged identity follows the underlying id
     @Test
     func `Repeated tagged identifier access preserves the underlying identifier`() {
         var sum: UInt64 = 0
-        (0..<UInt64(1_000)).forEach { i in
+        for i in (0..<UInt64(1_000)) {
             let tagged: Tagged<Tag1, DomainKey> = Tagged<Tag1, DomainKey>(
                 _unchecked: DomainKey(id: i)
             )

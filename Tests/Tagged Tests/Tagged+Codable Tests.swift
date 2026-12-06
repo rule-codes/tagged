@@ -118,7 +118,7 @@ extension `Tagged+Codable Tests`.`Tagged coding preserves the underlying wire re
     @Test
     func `encode-decode round-trip holds across batched values`() throws {
 
-        try (0..<1_000).forEach { i in
+        for i in (0..<1_000) {
             let original = Tagged<Customer, Int>(_unchecked: i)
             let restored = try decodeFromNode(
                 Tagged<Customer, Int>.self,

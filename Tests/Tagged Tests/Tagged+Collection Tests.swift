@@ -91,7 +91,7 @@ extension `Tagged+Collection Tests`.`Tagged collections forward their underlying
         let elements = Array(0..<1_000)
         let tagged: Tagged<Tag1, [Int]> = Tagged<Tag1, [Int]>(_unchecked: elements)
         var sum = 0
-        tagged.forEach { sum &+= $0 }
+        for element in tagged { sum &+= element }
         #expect(sum == elements.reduce(0, &+))
     }
 }

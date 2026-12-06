@@ -43,7 +43,7 @@ struct `Validated Byte Tagged Tests` {
     }
 
     @Test func `round-trips every byte through Tagged`() {
-        (UInt8.min...UInt8.max).forEach { raw in
+        for raw in (UInt8.min...UInt8.max) {
             let tagged = Tagged<Packet, UInt8>(_unchecked: UInt8(raw))
             #expect(tagged.underlying == raw)
         }

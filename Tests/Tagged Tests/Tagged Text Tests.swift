@@ -93,7 +93,7 @@ extension `Tagged Text Tests`.`Tagged text conversion preserves values within th
     @Test
     func `Repeated tagged text conversion preserves every value`() {
         var ok = 0
-        (0..<1_000).forEach { i in
+        for i in (0..<1_000) {
             let original: Tagged<Tag1, Int> = Tagged<Tag1, Int>(_unchecked: i)
             if let reconstructed: Tagged<Tag1, Int> = Int(original.description).map({ Tagged<Tag1, Int>($0) }),
                 reconstructed == original

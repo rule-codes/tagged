@@ -125,7 +125,7 @@ extension `Tagged+Carrier Tests`.`Tagged carriers expose their immediate underly
     func `Form-D dispatch holds across batched carriers`() {
 
         var sum: Int = 0
-        (0..<1_000).forEach { i in
+        for i in (0..<1_000) {
             let tagged = Tagged<Tag1, Int>(_unchecked: i)
             sum &+= describeIntCarrier(tagged)
         }

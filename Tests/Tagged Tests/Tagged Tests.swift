@@ -510,7 +510,7 @@ extension `Tagged Tests`.`Tagged values preserve their domains through construct
     func `retag round-trip identity holds across batched operations`() {
 
         var sum: Int = 0
-        (0..<1_000).forEach { i in
+        for i in (0..<1_000) {
             let tagged: Tagged<Tag1, Int> = .init(_unchecked: i)
             let retagged: Tagged<Tag2, Int> = tagged.retag()
             let restored: Tagged<Tag1, Int> = retagged.retag()
