@@ -1,6 +1,6 @@
 # tagged
 
-Use this package when two values share a representation but must not be mixed up, such as a customer identifier and an order identifier that are both strings: wrap the value in `Tagged<Tag, Underlying>`, where `Tag` is a phantom type that names the domain. Start from `Tagged`. To write code that works over any wrapper with a domain and an underlying value, not only `Tagged`, depend on the sibling swift-carrier and constrain to `Carrier.Protocol` instead; `Tagged` conforms to it.
+Use this package when two values share a representation but must not be mixed up, such as a customer identifier and an order identifier that are both strings: wrap the value in `Tagged<Tag, Underlying>`, where `Tag` is a phantom type that names the domain. Start from `Tagged`. To write code that works over any wrapper with a domain and an underlying value, not only `Tagged`, depend on the sibling carrier and constrain to `Carrier.Protocol` instead; `Tagged` conforms to it.
 
 ## Laws
 
