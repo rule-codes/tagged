@@ -132,3 +132,12 @@ extension `Tagged+Carrier Tests`.`Tagged carriers expose their immediate underly
         #expect(sum == (0..<1_000).reduce(0, &+))
     }
 }
+
+extension `Tagged+Carrier Tests`.`Tagged carriers expose their immediate underlying type and phantom domain`.`Nested tagged carriers retain each wrapping layer` {
+
+    @Test
+    func `A nested Tagged reports its own tag as its Domain`() {
+        let _: Tagged<Tag1, Tagged<Tag2, Int>>.Domain.Type = Tag1.self
+        let _: Tagged<Tag1, Tagged<Tag2, Int>>.Underlying.Domain.Type = Tag2.self
+    }
+}
