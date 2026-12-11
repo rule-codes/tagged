@@ -1,21 +1,21 @@
 public import Carrier
 
-extension Array: @retroactive Carrier.`Protocol` {
+extension Swift::Array: Carrier.`Protocol` {
 
     public typealias Underlying = [Element]
 }
 
-extension ContiguousArray: @retroactive Carrier.`Protocol` {
+extension Swift::ContiguousArray: Carrier.`Protocol` {
 
     public typealias Underlying = ContiguousArray<Element>
 }
 
-extension Dictionary: @retroactive Carrier.`Protocol` {
+extension Swift::Dictionary: Carrier.`Protocol` {
 
     public typealias Underlying = [Key: Value]
 }
 
-extension Set: @retroactive Carrier.`Protocol` {
+extension Swift::Set: Carrier.`Protocol` {
 
     public typealias Underlying = Set<Element>
 }
