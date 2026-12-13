@@ -47,15 +47,6 @@ let package = Package(
             ],
             path: "Tests/Tagged Tests"
         ),
-        .testTarget(
-            name: "Consolidated Tagged Carrier Tests",
-            dependencies: [
-
-                .target(name: "Tagged"),
-                .product(name: "Carrier", package: "carrier"),
-            ],
-            path: "Tests/Consolidated swift-tagged-carrier"
-        ),
     ],
     swiftLanguageModes: [.v6]
 )
@@ -70,7 +61,6 @@ for target in package.targets where ![.system, .binary, .plugin, .macro].contain
             .enableUpcomingFeature("NonisolatedNonsendingByDefault"),
             .enableUpcomingFeature("InferIsolatedConformances"),
             .enableExperimentalFeature("Lifetimes"),
-            .define("SYNCHRONIZATION_AVAILABLE", .when(platforms: [.macOS, .iOS, .tvOS, .watchOS, .visionOS, .linux, .windows])),
             .treatAllWarnings(as: .error),
         ]
 }

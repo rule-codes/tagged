@@ -1,5 +1,6 @@
 import Carrier
 import Tagged
+import Tagged_Test_Support
 import Testing
 
 private enum Tag1 {}
@@ -85,6 +86,19 @@ extension `Tagged+Carrier Tests`.`Tagged carriers expose their immediate underly
 }
 
 extension `Tagged+Carrier Tests`.`Tagged carriers expose their immediate underlying type and phantom domain`.`Generic carrier algorithms distinguish tagged wrapping layers` {
+
+    @Test
+    func `Test support supplies collection self-carriers`() {
+        let array = [1, 2, 3]
+        let contiguous = ContiguousArray(array)
+        let dictionary = ["answer": 42]
+        let set = Set(array)
+
+        #expect(array.underlying == array)
+        #expect(contiguous.underlying == contiguous)
+        #expect(dictionary.underlying == dictionary)
+        #expect(set.underlying == set)
+    }
 
     @Test
     func `single-level Tagged conforms to Carrier with Underlying == Int`() {

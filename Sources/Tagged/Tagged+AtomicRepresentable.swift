@@ -1,8 +1,8 @@
-#if SYNCHRONIZATION_AVAILABLE
+#if canImport(Synchronization)
     public import Synchronization
 #endif
 
-#if SYNCHRONIZATION_AVAILABLE
+#if canImport(Synchronization)
     extension Tagged: AtomicRepresentable
     where Underlying: AtomicRepresentable, Tag: ~Copyable & ~Escapable {
 

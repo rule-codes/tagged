@@ -175,16 +175,27 @@ private func escapeJSON(_ value: String) -> String {
     return out
 }
 
-private enum CodecError: Swift.Error { case shape(String) }
+private enum CodecError: Swift.Error {
+    case shape(String)
+    case wrapped(any Swift.Error)
+}
 
-private func encodeToNode<T: Encodable>(_ value: T) throws -> JSONNode {
+private func encodeToNode<T: Encodable>(_ value: T) throws(CodecError) -> JSONNode {
     let sink = NodeRef()
-    try value.encode(to: TreeEncoder(sink: sink))
+    do {
+        try value.encode(to: TreeEncoder(sink: sink))
+    } catch {
+        throw .wrapped(error)
+    }
     return sink.node
 }
 
-private func decodeFromNode<T: Decodable>(_ type: T.Type, _ node: JSONNode) throws -> T {
-    try T(from: TreeDecoder(node: node))
+private func decodeFromNode<T: Decodable>(_ type: T.Type, _ node: JSONNode) throws(CodecError) -> T {
+    do {
+        return try T(from: TreeDecoder(node: node))
+    } catch {
+        throw .wrapped(error)
+    }
 }
 
 private final class NodeRef {
@@ -354,7 +365,7 @@ private struct TreeKeyedDecodingContainer<Key: CodingKey>: KeyedDecodingContaine
     var allKeys: [Key] { members.compactMap { Key(stringValue: $0.key) } }
     func contains(_ key: Key) -> Bool { members.contains { $0.key == key.stringValue } }
 
-    private func single(_ key: Key) throws -> TreeSingleValueDecodingContainer {
+    private func single(_ key: Key) throws(CodecError) -> TreeSingleValueDecodingContainer {
         guard let member = members.first(where: { $0.key == key.stringValue }) else {
             throw CodecError.shape("missing key \(key.stringValue)")
         }
