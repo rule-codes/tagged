@@ -1,6 +1,5 @@
 import Carrier
 import Tagged
-import Tagged_Test_Support
 import Testing
 
 private enum Tag1 {}

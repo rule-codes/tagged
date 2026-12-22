@@ -12,8 +12,7 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "Tagged", targets: ["Tagged"]),
-        .library(name: "Tagged Test Support", targets: ["Tagged Test Support"]),
+        .library(name: "Tagged", targets: ["Tagged"])
     ],
     dependencies: [
 
@@ -30,19 +29,10 @@ let package = Package(
             ],
             path: "Sources/Tagged"
         ),
-        .target(
-            name: "Tagged Test Support",
-            dependencies: [
-                .target(name: "Tagged"),
-                .product(name: "Carrier Test Support", package: "carrier"),
-            ],
-            path: "Tests/Support"
-        ),
         .testTarget(
             name: "Tagged Tests",
             dependencies: [
                 .target(name: "Tagged"),
-                .target(name: "Tagged Test Support"),
                 .product(name: "Carrier", package: "carrier"),
             ],
             path: "Tests/Tagged Tests"

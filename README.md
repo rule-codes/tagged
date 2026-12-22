@@ -10,12 +10,10 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 
 - `.package(url: "https://github.com/rule-codes/tagged", branch: "main")`
 - `.product(name: "Tagged", package: "tagged")`
-- `.product(name: "Tagged Test Support", package: "tagged")`
 
 ## Products
 
 - `Tagged` (library)
-- `Tagged Test Support` (library)
 
 ## Platforms
 
@@ -36,13 +34,6 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `Tagged.Element` (typealias)
 - `Tagged.Index` (typealias)
 - `Tagged.Underlying` (typealias)
-
-### Tagged_Test_Support
-
-- `Array.Underlying` (typealias)
-- `ContiguousArray.Underlying` (typealias)
-- `Dictionary.Underlying` (typealias)
-- `Set.Underlying` (typealias)
 
 ## Notice
 
