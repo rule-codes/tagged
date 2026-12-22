@@ -51,9 +51,15 @@ extension `Tagged+Literals Tests`.`Tagged literals construct the underlying valu
     }
 
     @Test
-    func `unicode-scalar literal constructs Tagged from Character`() {
+    func `character literal constructs Tagged from Character`() {
         let tagged: Tagged<Tag1, Character> = "A"
         #expect(tagged.underlying == "A")
+    }
+
+    @Test
+    func `unicode-scalar literal constructs Tagged from Unicode Scalar`() {
+        let tagged: Tagged<Tag1, Unicode.Scalar> = "A"
+        #expect(tagged.underlying.value == 65)
     }
 
     @Test

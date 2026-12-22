@@ -22,24 +22,6 @@ where
 {
 
     @inlinable
-    public func advanced(by duration: Swift.Duration) -> Self {
-        Self(_unchecked: underlying.advanced(by: duration))
-    }
-
-    @inlinable
-    public func duration(to other: Self) -> Swift.Duration {
-        underlying.duration(to: other.underlying)
-    }
-}
-
-extension Tagged
-where
-    Tag: ~Copyable & ~Escapable,
-    Underlying: InstantProtocol,
-    Underlying.Duration == Swift.Duration
-{
-
-    @inlinable
     public static func + (lhs: Self, rhs: Swift.Duration) -> Self {
         Self(_unchecked: lhs.underlying.advanced(by: rhs))
     }

@@ -82,22 +82,15 @@
         }
 
         @Test
-        func `Tagged.advanced(by: Underlying.Duration)`() {
-            Self.record("Tagged.advanced(by: Underlying.Duration)", expected: 0) {
+        func `Tagged.advanced(by:)`() {
+            Self.record("Tagged.advanced(by:)", expected: 0) {
                 Benchmark.consume(Self.instant.advanced(by: Self.duration))
             }
         }
 
         @Test
-        func `Tagged.advanced(by: Swift.Duration)`() {
-            Self.record("Tagged.advanced(by: Swift.Duration)", expected: 0) {
-                Benchmark.consume(Self.instant.advanced(by: Self.duration))
-            }
-        }
-
-        @Test
-        func `Tagged.duration(to: Tagged)`() {
-            Self.record("Tagged.duration(to: Tagged)", expected: 0) {
+        func `Tagged.duration(to:)`() {
+            Self.record("Tagged.duration(to:)", expected: 0) {
                 Benchmark.consume(Self.instant.duration(to: Self.instant))
             }
         }
