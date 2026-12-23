@@ -22,6 +22,9 @@
         // WHY: never mutated after init; the count reads it so the call is not folded at compile time.
         nonisolated(unsafe) static let duration = Swift.Duration.seconds(1)
 
+        // WHY: never mutated after init; the count reads it so the call is not folded at compile time.
+        nonisolated(unsafe) static let text = "7"
+
         @Test
         func `Tagged.subscript(_:)`() {
             Self.record("Tagged.subscript(_:)", expected: 0) { Benchmark.consume(Self.list[1]) }
@@ -104,6 +107,24 @@
         func `Tagged.init(from:)`() {
             Self.record("Tagged.init(from:)", expected: 0) {
                 do { Benchmark.consume(try Tagged<Label, Swift.Int>(from: Source(value: 7))) } catch {}
+            }
+        }
+
+        @Test
+        func `Tagged.init(_:)`() {
+            Self.record("Tagged.init(_:)", expected: 0) { Benchmark.consume(Tagged<Label, Swift.Int>(Self.text)) }
+        }
+
+        @Test
+        func `Tagged.codingKey`() {
+            Self.record("Tagged.codingKey", expected: 1) { Benchmark.consume(Self.number.codingKey) }
+        }
+
+        @Test
+        func `Tagged.init(codingKey:)`() {
+            let key = Swift.Int(7).codingKey
+            Self.record("Tagged.init(codingKey:)", expected: 0) {
+                Benchmark.consume(Tagged<Label, Swift.Int>(codingKey: key))
             }
         }
     }

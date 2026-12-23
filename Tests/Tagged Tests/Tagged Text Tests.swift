@@ -15,6 +15,8 @@ extension `Tagged Text Tests` {
 extension `Tagged Text Tests`.`Tagged text conversion preserves values within the receiving domain` {
     @Suite struct `Tagged parsing and descriptions forward to the underlying type` {}
 
+    @Suite struct `Tagged parsing equals the parsing of the underlying type` {}
+
     @Suite struct `Tagged text preserves values while the receiver selects the domain` {}
 
     @Suite struct `Tagged text conversion round trips a range of values` {}
@@ -47,6 +49,28 @@ extension `Tagged Text Tests`.`Tagged text conversion preserves values within th
         let tagged = Tagged<Tag1, String>(String("abc"))
         let required: Tagged<Tag1, String> = tagged
         #expect(required.underlying == "abc")
+    }
+}
+
+extension `Tagged Text Tests`.`Tagged text conversion preserves values within the receiving domain`.`Tagged parsing equals the parsing of the underlying type` {
+
+    @Test(arguments: ["42", "-1", "+7", "", " 42", "forty", "9223372036854775808"])
+    func `A tagged integer parses exactly the text its underlying integer parses`(_ text: String) {
+        #expect(Tagged<Tag1, Int>(text)?.underlying == Int(text))
+    }
+
+    @Test(arguments: ["true", "false", "yes", ""])
+    func `A tagged boolean parses exactly the text its underlying boolean parses`(_ text: String) {
+        #expect(Tagged<Tag1, Bool>(text)?.underlying == Bool(text))
+    }
+
+    @Test
+    func `Generic text conversion reads and writes a tagged value`() {
+        func restored<Value: LosslessStringConvertible>(_ value: Value) -> Value? {
+            Value(String(value))
+        }
+        #expect(restored(Tagged<Tag1, Int>(_unchecked: -5))?.underlying == -5)
+        #expect(restored(Tagged<Tag1, String>(_unchecked: "abc"))?.underlying == "abc")
     }
 }
 

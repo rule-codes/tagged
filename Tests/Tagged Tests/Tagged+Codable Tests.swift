@@ -9,6 +9,14 @@ private struct Account: Codable, Equatable {
     let name: String
 }
 
+private struct Outgoing: Encodable {
+    let name: String
+}
+
+private struct Incoming: Decodable, Equatable {
+    let name: String
+}
+
 enum `Tagged+Codable Tests` {}
 
 extension `Tagged+Codable Tests` {
@@ -23,6 +31,10 @@ extension `Tagged+Codable Tests`.`Tagged coding preserves the underlying wire re
     @Suite struct `Tagged coding preserves empty escaped and scalar values` {}
 
     @Suite struct `Structured coding preserves tagged fields as underlying values` {}
+
+    @Suite struct `Tagged coding needs only the direction the underlying value has` {}
+
+    @Suite struct `Dictionaries keyed by a tag are coded as those keyed by the underlying value` {}
 
     @Suite(.serialized) struct `Repeated tagged coding round trips preserve values` {}
 }
@@ -110,6 +122,53 @@ extension `Tagged+Codable Tests`.`Tagged coding preserves the underlying wire re
         let account = Account(id: Tagged<Customer, String>(_unchecked: "cus_789"), name: "Globex")
         let restored = try decodeFromNode(Account.self, try encodeToNode(account))
         #expect(restored == account)
+    }
+}
+
+extension `Tagged+Codable Tests`.`Tagged coding preserves the underlying wire representation`.`Tagged coding needs only the direction the underlying value has` {
+
+    @Test
+    func `A tagged value that is only encodable encodes as the value beneath`() throws {
+        let value = Outgoing(name: "Acme")
+        let tagged = Tagged<Customer, Outgoing>(_unchecked: value)
+        #expect(try encodeToNode(tagged) == encodeToNode(value))
+        #expect(try encodeToNode(tagged) == .object([.init(key: "name", value: .string("Acme"))]))
+    }
+
+    @Test
+    func `A tagged value that is only decodable decodes as the value beneath`() throws {
+        let node = JSONNode.object([.init(key: "name", value: .string("Acme"))])
+        let tagged = try decodeFromNode(Tagged<Customer, Incoming>.self, node)
+        #expect(try tagged.underlying == decodeFromNode(Incoming.self, node))
+        #expect(tagged.underlying == Incoming(name: "Acme"))
+    }
+}
+
+extension `Tagged+Codable Tests`.`Tagged coding preserves the underlying wire representation`.`Dictionaries keyed by a tag are coded as those keyed by the underlying value` {
+
+    @Test
+    func `A dictionary keyed by a tagged string is an object`() throws {
+        let key = Tagged<Customer, String>(_unchecked: "cus_123")
+        let node = try encodeToNode([key: 1])
+        #expect(try node == encodeToNode(["cus_123": 1]))
+        #expect(renderJSON(node) == #"{"cus_123":1}"#)
+        #expect(try decodeFromNode([Tagged<Customer, String>: Int].self, node) == [key: 1])
+    }
+
+    @Test
+    func `A dictionary keyed by a tagged integer is an object`() throws {
+        let key = Tagged<Customer, Int>(_unchecked: 42)
+        let node = try encodeToNode([key: "Acme"])
+        #expect(try node == encodeToNode([42: "Acme"]))
+        #expect(renderJSON(node) == #"{"42":"Acme"}"#)
+        #expect(try decodeFromNode([Tagged<Customer, Int>: String].self, node) == [key: "Acme"])
+    }
+
+    @Test
+    func `A coding key the underlying value refuses gives no tagged key`() {
+        let key = "name".codingKey
+        #expect(Tagged<Customer, Int>(codingKey: key) == nil)
+        #expect(Tagged<Customer, String>(codingKey: key)?.underlying == "name")
     }
 }
 

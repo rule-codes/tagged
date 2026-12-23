@@ -14,6 +14,10 @@ extension Resource {
     typealias Underlying = Self
 }
 
+private enum Failure: Swift.Error, Equatable {
+    case refused(code: Int)
+}
+
 enum `Tagged Tests` {}
 
 extension `Tagged Tests` {
@@ -28,6 +32,8 @@ extension `Tagged Tests`.`Tagged values preserve their domains through construct
     @Suite struct `Tagged mappings and ordering obey identity composition and boundary laws` {}
 
     @Suite struct `Tagged transformations preserve capabilities and compose consistently` {}
+
+    @Suite struct `A tagged error is thrown and caught as the error beneath it is` {}
 
     @Suite(.serialized) struct `Repeated retagging preserves the original value` {}
 }
@@ -501,6 +507,24 @@ extension `Tagged Tests`.`Tagged values preserve their domains through construct
         #expect(MemoryLayout<Tagged<Tag1, Scoped>>.alignment == MemoryLayout<Scoped>.alignment)
     }
 
+}
+
+extension `Tagged Tests`.`Tagged values preserve their domains through construction and transformation`.`A tagged error is thrown and caught as the error beneath it is` {
+
+    @Test
+    func `A typed throw delivers the tagged error`() {
+        func fail() throws(Tagged<Tag1, Failure>) {
+            throw Tagged(_unchecked: .refused(code: 7))
+        }
+        #expect(throws: Tagged<Tag1, Failure>(_unchecked: .refused(code: 7))) { try fail() }
+    }
+
+    @Test
+    func `An existential error keeps the tag and the value beneath`() {
+        let error: any Swift.Error = Tagged<Tag1, Failure>(_unchecked: .refused(code: 7))
+        #expect((error as? Tagged<Tag1, Failure>)?.underlying == .refused(code: 7))
+        #expect(!(error is Tagged<Tag2, Failure>))
+    }
 }
 
 extension `Tagged Tests`.`Tagged values preserve their domains through construction and transformation`.`Repeated retagging preserves the original value` {

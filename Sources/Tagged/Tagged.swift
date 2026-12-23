@@ -86,14 +86,8 @@ extension Tagged: Swift.BitwiseCopyable
 where Tag: ~Copyable & ~Escapable, Underlying: Swift.BitwiseCopyable & Escapable {}
 
 #if !hasFeature(Embedded)
-    extension Tagged: Swift.Codable
-    where Tag: ~Copyable & ~Escapable, Underlying: Swift.Codable & Escapable {
-
-        @inlinable
-        public init(from decoder: any Decoder) throws {
-            let container = try decoder.singleValueContainer()
-            self.init(_unchecked: try container.decode(Underlying.self))
-        }
+    extension Tagged: Swift.Encodable
+    where Tag: ~Copyable & ~Escapable, Underlying: Swift.Encodable & Escapable {
 
         @inlinable
         public func encode(to encoder: any Encoder) throws {
@@ -101,7 +95,33 @@ where Tag: ~Copyable & ~Escapable, Underlying: Swift.BitwiseCopyable & Escapable
             try container.encode(self.underlying)
         }
     }
+
+    extension Tagged: Swift.Decodable
+    where Tag: ~Copyable & ~Escapable, Underlying: Swift.Decodable & Escapable {
+
+        @inlinable
+        public init(from decoder: any Decoder) throws {
+            let container = try decoder.singleValueContainer()
+            self.init(_unchecked: try container.decode(Underlying.self))
+        }
+    }
+
+    extension Tagged: Swift.CodingKeyRepresentable
+    where Tag: ~Copyable & ~Escapable, Underlying: Swift.CodingKeyRepresentable & Escapable {
+
+        @inlinable
+        public var codingKey: any CodingKey { underlying.codingKey }
+
+        @inlinable
+        public init?<Key: CodingKey>(codingKey: Key) {
+            guard let underlying = Underlying(codingKey: codingKey) else { return nil }
+            self.init(_unchecked: underlying)
+        }
+    }
 #endif
+
+extension Tagged: Swift.Error
+where Tag: ~Copyable & ~Escapable, Underlying: Swift.Error {}
 
 extension Tagged: Swift.Collection
 where Tag: ~Copyable & ~Escapable, Underlying: Swift.Collection & Escapable {
@@ -151,6 +171,17 @@ where Tag: ~Copyable & ~Escapable, Underlying: Swift.CustomStringConvertible & E
 
     @inlinable
     public var description: String { underlying.description }
+}
+
+extension Tagged: Swift.LosslessStringConvertible
+where Tag: ~Copyable & ~Escapable, Underlying: Swift.LosslessStringConvertible & Escapable {
+
+    @_disfavoredOverload
+    @inlinable
+    public init?(_ description: String) {
+        guard let underlying = Underlying(description) else { return nil }
+        self.init(_unchecked: underlying)
+    }
 }
 
 extension Tagged: Swift.ExpressibleByArrayLiteral
