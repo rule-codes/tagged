@@ -121,5 +121,21 @@
                 Benchmark.consume(Tagged<Label, Swift.Int>(codingKey: key))
             }
         }
+
+        @Test
+        func `Tagged.init(arrayLiteral:)`() {
+            Self.record("Tagged.init(arrayLiteral:)", expected: 0) {
+                let list: Tagged<Label, [Swift.Int]> = [Self.number.underlying, 2, 3]
+                Benchmark.consume(list)
+            }
+        }
+
+        @Test
+        func `Tagged.init(dictionaryLiteral:)`() {
+            Self.record("Tagged.init(dictionaryLiteral:)", expected: 1) {
+                let table: Tagged<Label, [Swift.Int: Swift.Int]> = [Self.number.underlying: 1, 2: 3]
+                Benchmark.consume(table)
+            }
+        }
     }
 #endif
