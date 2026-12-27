@@ -11,19 +11,13 @@
             let id: Swift.Int
         }
 
-        // WHY: never mutated after init; the count reads it so the call is not folded at compile time.
-        nonisolated(unsafe) static let number = Tagged<Label, Swift.Int>(7)
-        // WHY: never mutated after init; the count reads it so the call is not folded at compile time.
-        nonisolated(unsafe) static let list = Tagged<Label, [Swift.Int]>([1, 2, 3])
-        // WHY: never mutated after init; the count reads it so the call is not folded at compile time.
-        nonisolated(unsafe) static let item = Tagged<Label, Item>(_unchecked: Item(id: 7))
-        // WHY: never mutated after init; the count reads it so the call is not folded at compile time.
-        nonisolated(unsafe) static let instant = Tagged<Label, ContinuousClock.Instant>(_unchecked: ContinuousClock.now)
-        // WHY: never mutated after init; the count reads it so the call is not folded at compile time.
-        nonisolated(unsafe) static let duration = Swift.Duration.seconds(1)
+        static let number = Tagged<Label, Swift.Int>(7)
+        static let list = Tagged<Label, [Swift.Int]>([1, 2, 3])
+        static let item = Tagged<Label, Item>(_unchecked: Item(id: 7))
+        static let instant = Tagged<Label, ContinuousClock.Instant>(_unchecked: ContinuousClock.now)
+        static let duration = Swift.Duration.seconds(1)
 
-        // WHY: never mutated after init; the count reads it so the call is not folded at compile time.
-        nonisolated(unsafe) static let text = "7"
+        static let text = "7"
 
         @Test
         func `Tagged.subscript(_:)`() {

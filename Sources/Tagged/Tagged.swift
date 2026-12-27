@@ -184,16 +184,19 @@ where Tag: ~Copyable & ~Escapable, Underlying: Swift.LosslessStringConvertible &
     }
 }
 
+@inline(always)
+private func taking<Element, Result>(
+    array variadic: @escaping (Element...) -> Result
+) -> ([Element]) -> Result {
+    unsafe unsafeBitCast(variadic, to: (([Element]) -> Result).self)
+}
+
 extension Tagged: Swift.ExpressibleByArrayLiteral
 where Tag: ~Copyable & ~Escapable, Underlying: Swift.ExpressibleByArrayLiteral {
 
     @_disfavoredOverload
     public init(arrayLiteral elements: Underlying.ArrayLiteralElement...) {
-        let f = unsafe unsafeBitCast(
-            Underlying.init(arrayLiteral:) as (Underlying.ArrayLiteralElement...) -> Underlying,
-            to: (([Underlying.ArrayLiteralElement]) -> Underlying).self
-        )
-        self.init(_unchecked: f(elements))
+        self.init(_unchecked: taking(array: Underlying.init(arrayLiteral:))(elements))
     }
 }
 
@@ -211,12 +214,7 @@ where Tag: ~Copyable & ~Escapable, Underlying: Swift.ExpressibleByDictionaryLite
 
     @_disfavoredOverload
     public init(dictionaryLiteral elements: (Underlying.Key, Underlying.Value)...) {
-        let f = unsafe unsafeBitCast(
-            Underlying.init(dictionaryLiteral:)
-                as ((Underlying.Key, Underlying.Value)...) -> Underlying,
-            to: (([(Underlying.Key, Underlying.Value)]) -> Underlying).self
-        )
-        self.init(_unchecked: f(elements))
+        self.init(_unchecked: taking(array: Underlying.init(dictionaryLiteral:))(elements))
     }
 }
 

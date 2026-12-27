@@ -179,6 +179,7 @@ extension `Tagged Tests`.`Tagged values preserve their domains through construct
         let a: Tagged<Tag1, Int> = 10
         let b: Tagged<Tag1, Int> = 20
         #expect(Tagged<Tag1, Int>.min(a, b) == a)
+        #expect(Tagged<Tag1, Int>.min(b, a) == a)
     }
 
     @Test

@@ -47,4 +47,42 @@ struct `Tagged+InstantProtocol Tests` {
         instant -= .milliseconds(500)
         #expect(instant - start == .seconds(1))
     }
+
+    @Test
+    func `subtracting the most negative duration moves the instant forward by its size`() {
+        let start = Instant(Moment(elapsed: .seconds(-1)))
+        let farthest = Duration(attoseconds: .min)
+        let expected = Duration(attoseconds: .max) - .seconds(1) + Duration(attoseconds: 1)
+        #expect((start - farthest).underlying.elapsed == expected)
+        var instant = start
+        instant -= farthest
+        #expect(instant.underlying.elapsed == expected)
+    }
+
+    @Test
+    func `subtracting a duration advances by that duration negated`() {
+        let start = Instant(Moment(elapsed: .zero))
+        let least: Int128 = .min + (1 << 64)
+        let edges: [Int128] = [0, 1, -1, .max, .max - 1, least]
+        let between = (0..<127).flatMap { (shift: Int) -> [Int128] in
+            [.max >> shift, -(1 << shift), -((.max / 3) >> shift)]
+        }
+        for attoseconds in edges + between {
+            let duration = Duration(attoseconds: attoseconds)
+            #expect(start - duration == start.advanced(by: .zero - duration))
+        }
+        #expect((start - Duration(attoseconds: .min + 1)).underlying.elapsed == Duration(attoseconds: .max))
+    }
+
+    #if os(macOS) || os(Linux) || os(Windows)
+        @Test
+        func `subtraction reaches the last instant and stops the process past it`() async {
+            let last = Instant(Moment(elapsed: Duration(attoseconds: .max)))
+            let before = Instant(Moment(elapsed: Duration(attoseconds: .max - 1)))
+            #expect(before - Duration(attoseconds: -1) == last)
+            await #expect(processExitsWith: .failure) {
+                _ = Instant(Moment(elapsed: Duration(attoseconds: .max))) - Duration(attoseconds: -1)
+            }
+        }
+    #endif
 }

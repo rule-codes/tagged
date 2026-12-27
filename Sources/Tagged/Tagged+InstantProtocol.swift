@@ -38,7 +38,10 @@ where
 
     @inlinable
     public static func - (lhs: Self, rhs: Swift.Duration) -> Self {
-        Self(_unchecked: lhs.underlying.advanced(by: .zero - rhs))
+        guard rhs.attoseconds == .min else {
+            return lhs + Swift.Duration(attoseconds: 0 &- rhs.attoseconds)
+        }
+        return lhs + Swift.Duration(attoseconds: .max) + Swift.Duration(attoseconds: 1)
     }
 
     @inlinable
