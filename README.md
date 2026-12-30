@@ -4,7 +4,7 @@ Use this package when two values share a representation but must not be mixed up
 
 Class: atom.
 
-Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €2,000 a year.
 
 ## Install
 
