@@ -21,7 +21,7 @@ extension `Tagged Text Tests`.`Tagged text conversion preserves values within th
 
     @Suite struct `Tagged text conversion round trips a range of values` {}
 
-    @Suite(.serialized) struct `Repeated tagged text conversion preserves values` {}
+    @Suite struct `Repeated tagged text conversion preserves values` {}
 }
 
 extension `Tagged Text Tests`.`Tagged text conversion preserves values within the receiving domain`.`Tagged parsing and descriptions forward to the underlying type` {

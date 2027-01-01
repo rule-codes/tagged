@@ -18,7 +18,7 @@ extension `Tagged+Literals Tests`.`Tagged literals construct the underlying valu
 
     @Suite struct `Literal construction preserves phantom domains and canonical values` {}
 
-    @Suite(.serialized) struct `Repeated tagged literal construction preserves values` {}
+    @Suite struct `Repeated tagged literal construction preserves values` {}
 }
 
 extension `Tagged+Literals Tests`.`Tagged literals construct the underlying values in their domains`.`Tagged literals preserve scalar text and collection values` {

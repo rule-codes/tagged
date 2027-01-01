@@ -18,7 +18,7 @@ extension `Tagged+Sequence Tests`.`Tagged sequences preserve the underlying iter
 
     @Suite struct `Generic sequence algorithms accept tagged sequences` {}
 
-    @Suite(.serialized) struct `Tagged sequence repetitions preserve the underlying traversal` {}
+    @Suite struct `Tagged sequence repetitions preserve the underlying traversal` {}
 }
 
 extension `Tagged+Sequence Tests`.`Tagged sequences preserve the underlying iteration behavior`.`Tagged sequences forward iterator construction and conformance` {

@@ -36,7 +36,7 @@ extension `Tagged+Codable Tests`.`Tagged coding preserves the underlying wire re
 
     @Suite struct `Dictionaries keyed by a tag are coded as those keyed by the underlying value` {}
 
-    @Suite(.serialized) struct `Repeated tagged coding round trips preserve values` {}
+    @Suite struct `Repeated tagged coding round trips preserve values` {}
 }
 
 extension `Tagged+Codable Tests`.`Tagged coding preserves the underlying wire representation`.`Tagged coding round trips bare underlying values` {

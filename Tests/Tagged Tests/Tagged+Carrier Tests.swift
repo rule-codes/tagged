@@ -30,7 +30,7 @@ extension `Tagged+Carrier Tests`.`Tagged carriers expose their immediate underly
 
     @Suite struct `Generic carrier algorithms distinguish tagged wrapping layers` {}
 
-    @Suite(.serialized) struct `Repeated carrier dispatch preserves each tagged value` {}
+    @Suite struct `Repeated carrier dispatch preserves each tagged value` {}
 }
 
 extension `Tagged+Carrier Tests`.`Tagged carriers expose their immediate underlying type and phantom domain`.`Tagged carrier associated types preserve the immediate wrapping layer` {

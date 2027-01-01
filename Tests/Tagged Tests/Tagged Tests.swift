@@ -35,7 +35,7 @@ extension `Tagged Tests`.`Tagged values preserve their domains through construct
 
     @Suite struct `A tagged error is thrown and caught as the error beneath it is` {}
 
-    @Suite(.serialized) struct `Repeated retagging preserves the original value` {}
+    @Suite struct `Repeated retagging preserves the original value` {}
 }
 
 extension `Tagged Tests`.`Tagged values preserve their domains through construction and transformation`.`Tagged operations preserve underlying values layout and comparisons` {

@@ -23,7 +23,7 @@ extension `Tagged+Identifiable Tests`.`Tagged identity follows the underlying id
 
     @Suite struct `Generic identity algorithms observe tagged underlying identifiers` {}
 
-    @Suite(.serialized) struct `Repeated tagged identifier access preserves identity` {}
+    @Suite struct `Repeated tagged identifier access preserves identity` {}
 }
 
 extension `Tagged+Identifiable Tests`.`Tagged identity follows the underlying identifier`.`Tagged identifiers preserve the underlying value and identifier type` {

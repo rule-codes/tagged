@@ -18,7 +18,7 @@ extension `Tagged+Collection Tests`.`Tagged collections forward their underlying
 
     @Suite struct `Collection algorithms operate on tagged values` {}
 
-    @Suite(.serialized) struct `Repeated tagged subscripting preserves the underlying elements` {}
+    @Suite struct `Repeated tagged subscripting preserves the underlying elements` {}
 }
 
 extension `Tagged+Collection Tests`.`Tagged collections forward their underlying collection behavior`.`Tagged collections preserve underlying indices and elements` {
