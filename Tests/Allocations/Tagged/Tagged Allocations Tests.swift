@@ -137,5 +137,34 @@
                 Benchmark.consume(table)
             }
         }
+
+        @Test
+        func `an initializer and a choice of one value make no allocation`() {
+            Self.record("Tagged.init(_unchecked:)", expected: 0) {
+                Benchmark.consume(Tagged<Label, Swift.Int>(_unchecked: Self.text.utf8.count))
+            }
+            Self.record("Tagged.max(_:_:)", expected: 0) {
+                Benchmark.consume(Tagged<Label, Swift.Int>.max(Self.number, Self.number))
+            }
+            Self.record("Tagged.min(_:_:)", expected: 0) {
+                Benchmark.consume(Tagged<Label, Swift.Int>.min(Self.number, Self.number))
+            }
+        }
+
+        @Test
+        func `a map and a new tag make no allocation`() {
+            Self.record("Tagged.map(_:transform:)", expected: 0) {
+                Benchmark.consume(Tagged<Label, Swift.Int>.map(Self.number, transform: { $0 }))
+            }
+            Self.record("Tagged.map(_:)", expected: 0) {
+                Benchmark.consume(Self.number.map { $0 })
+            }
+            Self.record("Tagged.retag(_:to:)", expected: 0) {
+                Benchmark.consume(Tagged<Label, Swift.Int>.retag(Self.number, to: Item.self))
+            }
+            Self.record("Tagged.retag(_:)", expected: 0) {
+                Benchmark.consume(Self.number.retag(Item.self))
+            }
+        }
     }
 #endif
