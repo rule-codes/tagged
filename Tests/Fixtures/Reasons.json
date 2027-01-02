@@ -35,20 +35,6 @@
     "writer": 9813
   },
   {
-    "place": "Sources/Tagged/Tagged.swift taking unseen",
-    "digest": "691d42c0f772c0c5-d046b0d4da69194f",
-    "claim": "safe",
-    "reason": "unsafeBitCast stops only on types of different sizes. The parameter `variadic: (Element...) -> Result` and the target `([Element]) -> Result`, both written in this function, are native Swift functions, each a function pointer and a context.",
-    "writer": 9813
-  },
-  {
-    "place": "Sources/Tagged/Tagged.swift func taking unsafeBitCast",
-    "digest": "67a0cd95fbb30c43",
-    "claim": "confined",
-    "reason": "The cast function is made and called inside one literal initializer and never stored, so it stays on one thread. No value or state is shared, so sending, an actor, a lock and an atomic have nothing to hold. Swift has no way to hand an array to a variadic parameter without the cast.",
-    "writer": 9813
-  },
-  {
     "place": "Sources/Tagged/Tagged+InstantProtocol.swift -= call",
     "digest": "2fc681d1e8374f3e-df90a8c9860c0768",
     "claim": "precondition",

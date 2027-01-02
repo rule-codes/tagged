@@ -12,7 +12,7 @@ extension `Tagged+Literals Tests` {
 }
 
 extension `Tagged+Literals Tests`.`Tagged literals construct the underlying values in their domains` {
-    @Suite struct `Tagged literals preserve scalar text and collection values` {}
+    @Suite struct `Tagged literals preserve scalar and text values` {}
 
     @Suite struct `Tagged literals preserve boundaries empty strings and interpolation` {}
 
@@ -21,7 +21,7 @@ extension `Tagged+Literals Tests`.`Tagged literals construct the underlying valu
     @Suite struct `Repeated tagged literal construction preserves values` {}
 }
 
-extension `Tagged+Literals Tests`.`Tagged literals construct the underlying values in their domains`.`Tagged literals preserve scalar text and collection values` {
+extension `Tagged+Literals Tests`.`Tagged literals construct the underlying values in their domains`.`Tagged literals preserve scalar and text values` {
 
     @Test
     func `integer literal constructs Tagged from Int`() {
@@ -59,30 +59,6 @@ extension `Tagged+Literals Tests`.`Tagged literals construct the underlying valu
     func `unicode-scalar literal constructs Tagged from Unicode Scalar`() {
         let tagged: Tagged<Tag1, Unicode.Scalar> = "A"
         #expect(tagged.underlying.value == 65)
-    }
-
-    @Test
-    func `array literal constructs Tagged from Array via RangeReplaceableCollection path`() {
-        let tagged: Tagged<Tag1, [Int]> = [10, 20, 30]
-        #expect(tagged.underlying == [10, 20, 30])
-    }
-
-    @Test
-    func `array literal constructs Tagged from ContiguousArray via RRC path`() {
-        let tagged: Tagged<Tag1, ContiguousArray<Int>> = [1, 2, 3]
-        #expect(Array(tagged.underlying) == [1, 2, 3])
-    }
-
-    @Test
-    func `array literal constructs Tagged from Set via parametric ExpressibleByArrayLiteral`() {
-        let tagged: Tagged<Tag1, Set<Int>> = [1, 2, 3]
-        #expect(tagged.underlying == Set([1, 2, 3]))
-    }
-
-    @Test
-    func `dictionary literal constructs Tagged from Dictionary`() {
-        let tagged: Tagged<Tag1, [String: Int]> = ["alice": 1, "bob": 2]
-        #expect(tagged.underlying == ["alice": 1, "bob": 2])
     }
 }
 

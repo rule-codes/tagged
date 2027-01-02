@@ -14,8 +14,20 @@ extension Resource {
     typealias Underlying = Self
 }
 
-private enum Failure: Swift.Error, Equatable {
-    case refused(code: Int)
+private struct Ranked: Comparable {
+    let rank: Int
+    let name: String
+
+    static func == (lhs: Self, rhs: Self) -> Bool { lhs.rank == rhs.rank }
+
+    static func < (lhs: Self, rhs: Self) -> Bool { lhs.rank < rhs.rank }
+}
+
+private struct Scoped: ~Copyable, ~Escapable {
+    var id: Int
+
+    @_lifetime(immortal)
+    init(id: Int) { self.id = id }
 }
 
 enum `Tagged Tests` {}
@@ -32,8 +44,6 @@ extension `Tagged Tests`.`Tagged values preserve their domains through construct
     @Suite struct `Tagged mappings and ordering obey identity composition and boundary laws` {}
 
     @Suite struct `Tagged transformations preserve capabilities and compose consistently` {}
-
-    @Suite struct `A tagged error is thrown and caught as the error beneath it is` {}
 
     @Suite struct `Repeated retagging preserves the original value` {}
 }
@@ -121,21 +131,10 @@ extension `Tagged Tests`.`Tagged values preserve their domains through construct
     }
 
     @Test
-    func `modify mutates underlying in place`() {
+    func `a change through underlying changes the tagged value`() {
         var tagged: Tagged<Tag1, Int> = 10
-        tagged.modify { $0 += 5 }
+        tagged.underlying += 5
         #expect(tagged.underlying == 15)
-    }
-
-    @Test
-    func `modify mutates underlying value via closure`() {
-        var tagged: Tagged<Tag1, Int> = 10
-        let result = tagged.modify { value in
-            value *= 3
-            return value
-        }
-        #expect(result == 30)
-        #expect(tagged.underlying == 30)
     }
 
     @Test
@@ -183,16 +182,9 @@ extension `Tagged Tests`.`Tagged values preserve their domains through construct
     }
 
     @Test
-    func `instance map transforms underlying value preserving tag`() {
+    func `map transforms underlying value preserving tag`() {
         let tagged: Tagged<Tag1, Int> = 5
         let result = tagged.map { $0 * 2 }
-        #expect(result == 10)
-    }
-
-    @Test
-    func `static map transforms underlying value preserving tag`() {
-        let tagged: Tagged<Tag1, Int> = 5
-        let result = Tagged<Tag1, Int>.map(tagged) { $0 * 2 }
         #expect(result == 10)
     }
 
@@ -204,16 +196,9 @@ extension `Tagged Tests`.`Tagged values preserve their domains through construct
     }
 
     @Test
-    func `instance retag changes tag preserving underlying value`() {
+    func `retag changes tag preserving underlying value`() {
         let tagged: Tagged<Tag1, Int> = 42
         let retagged: Tagged<Tag2, Int> = tagged.retag()
-        #expect(retagged.underlying == 42)
-    }
-
-    @Test
-    func `static retag changes tag preserving underlying value`() {
-        let tagged: Tagged<Tag1, Int> = 42
-        let retagged = Tagged<Tag1, Int>.retag(tagged, to: Tag2.self)
         #expect(retagged.underlying == 42)
     }
 
@@ -267,19 +252,14 @@ extension `Tagged Tests`.`Tagged values preserve their domains through construct
     }
 
     @Test
-    func `max with equal values returns first`() {
-        let a: Tagged<Tag1, Int> = 5
-        let b: Tagged<Tag1, Int> = 5
-        let result = Tagged<Tag1, Int>.max(a, b)
-        #expect(result == a)
-    }
-
-    @Test
-    func `min with equal values returns first`() {
-        let a: Tagged<Tag1, Int> = 5
-        let b: Tagged<Tag1, Int> = 5
-        let result = Tagged<Tag1, Int>.min(a, b)
-        #expect(result == a)
+    func `max and min of equal values return the one the standard library returns`() {
+        let first = Ranked(rank: 5, name: "first")
+        let second = Ranked(rank: 5, name: "second")
+        let a = Tagged<Tag1, Ranked>(_unchecked: first)
+        let b = Tagged<Tag1, Ranked>(_unchecked: second)
+        #expect(a == b)
+        #expect(Tagged<Tag1, Ranked>.max(a, b).underlying.name == Swift.max(first, second).name)
+        #expect(Tagged<Tag1, Ranked>.min(a, b).underlying.name == Swift.min(first, second).name)
     }
 
     @Test
@@ -350,24 +330,6 @@ extension `Tagged Tests`.`Tagged values preserve their domains through construct
 extension `Tagged Tests`.`Tagged values preserve their domains through construction and transformation`.`Tagged transformations preserve capabilities and compose consistently` {
 
     @Test
-    func `instance map produces same result as static map`() {
-        let a: Tagged<Tag1, Int> = 42
-        let b: Tagged<Tag1, Int> = 42
-        let instanceResult = a.map { $0 * 2 }
-        let staticResult = Tagged<Tag1, Int>.map(b) { $0 * 2 }
-        #expect(instanceResult == staticResult)
-    }
-
-    @Test
-    func `instance retag produces same result as static retag`() {
-        let a: Tagged<Tag1, Int> = 42
-        let b: Tagged<Tag1, Int> = 42
-        let instanceResult: Tagged<Tag2, Int> = a.retag()
-        let staticResult = Tagged<Tag1, Int>.retag(b, to: Tag2.self)
-        #expect(instanceResult.underlying == staticResult.underlying)
-    }
-
-    @Test
     func `Mapping before retagging preserves the transformed value`() {
         let tagged: Tagged<Tag1, Int> = 5
         let result: Tagged<Tag2, String> = tagged.map { String($0) }.retag()
@@ -393,7 +355,7 @@ extension `Tagged Tests`.`Tagged values preserve their domains through construct
     func `different tags with same underlying are independent`() {
         var a: Tagged<Tag1, Int> = 42
         let b: Tagged<Tag2, Int> = 42
-        a.modify { $0 = 99 }
+        a.underlying = 99
         #expect(a.underlying == 99)
         #expect(b.underlying == 42)
     }
@@ -435,10 +397,43 @@ extension `Tagged Tests`.`Tagged values preserve their domains through construct
     }
 
     @Test
-    func `Tagged modification updates a noncopyable underlying value`() {
+    func `a noncopyable underlying value is changed in place`() {
         var tagged = Tagged<Tag1, Resource>(_unchecked: Resource(id: 1))
-        tagged.modify { $0.id = 99 }
+        tagged.underlying.id = 99
         #expect(tagged.underlying.id == 99)
+    }
+
+    @Test
+    func `an append through underlying keeps the buffer of a tagged array`() {
+        var elements: [Int] = [1]
+        elements.reserveCapacity(8)
+        var tagged = Tagged<Tag1, [Int]>(_unchecked: elements)
+        elements = []
+        let before = tagged.underlying.span.withUnsafeBufferPointer { UInt(bitPattern: $0.baseAddress) }
+        tagged.underlying.append(2)
+        let after = tagged.underlying.span.withUnsafeBufferPointer { UInt(bitPattern: $0.baseAddress) }
+        #expect(before == after)
+        #expect(tagged.underlying == [1, 2])
+    }
+
+    @Test
+    func `a tagged span is given a new tag and sent as its span is`() {
+        func isSendable<T: Sendable & ~Escapable>(_: borrowing T) -> Bool { true }
+        let elements = [1, 2, 3]
+        let tagged = Tagged<Tag1, Span<Int>>(_unchecked: elements.span)
+        let retagged: Tagged<Tag2, Span<Int>> = tagged.retag()
+        let isSent = isSendable(retagged)
+        #expect(isSent)
+        #expect(retagged.underlying[2] == 3)
+        #expect(tagged.underlying.count == retagged.underlying.count)
+    }
+
+    @Test
+    func `a value that can neither be copied nor escape is given a new tag`() {
+        var retagged = Tagged<Tag1, Scoped>(_unchecked: Scoped(id: 4)).retag(Tag2.self)
+        retagged.underlying.id += 1
+        let id = retagged.underlying.id
+        #expect(id == 5)
     }
 
     @Test
@@ -508,24 +503,6 @@ extension `Tagged Tests`.`Tagged values preserve their domains through construct
         #expect(MemoryLayout<Tagged<Tag1, Scoped>>.alignment == MemoryLayout<Scoped>.alignment)
     }
 
-}
-
-extension `Tagged Tests`.`Tagged values preserve their domains through construction and transformation`.`A tagged error is thrown and caught as the error beneath it is` {
-
-    @Test
-    func `A typed throw delivers the tagged error`() {
-        func fail() throws(Tagged<Tag1, Failure>) {
-            throw Tagged(_unchecked: .refused(code: 7))
-        }
-        #expect(throws: Tagged<Tag1, Failure>(_unchecked: .refused(code: 7))) { try fail() }
-    }
-
-    @Test
-    func `An existential error keeps the tag and the value beneath`() {
-        let error: any Swift.Error = Tagged<Tag1, Failure>(_unchecked: .refused(code: 7))
-        #expect((error as? Tagged<Tag1, Failure>)?.underlying == .refused(code: 7))
-        #expect(!(error is Tagged<Tag2, Failure>))
-    }
 }
 
 extension `Tagged Tests`.`Tagged values preserve their domains through construction and transformation`.`Repeated retagging preserves the original value` {

@@ -25,7 +25,7 @@ extension `Tagged+Sequence Tests`.`Tagged sequences preserve the underlying iter
 
     @Test
     func `makeIterator forwards to Underlying`() {
-        let tagged: Tagged<Tag1, [Int]> = [1, 2, 3]
+        let tagged = Tagged<Tag1, [Int]>(_unchecked: [1, 2, 3])
         var iter = tagged.makeIterator()
         #expect(iter.next() == 1)
         #expect(iter.next() == 2)
@@ -46,7 +46,7 @@ extension `Tagged+Sequence Tests`.`Tagged sequences preserve the underlying iter
 
     @Test
     func `empty sequence iterates zero times`() {
-        let tagged: Tagged<Tag1, [Int]> = []
+        let tagged = Tagged<Tag1, [Int]>(_unchecked: [])
         var count = 0
         for _ in tagged { count += 1 }
         #expect(count == 0)
@@ -54,7 +54,7 @@ extension `Tagged+Sequence Tests`.`Tagged sequences preserve the underlying iter
 
     @Test
     func `for-in produces same elements as underlying iteration`() {
-        let tagged: Tagged<Tag1, [Int]> = [10, 20, 30]
+        let tagged = Tagged<Tag1, [Int]>(_unchecked: [10, 20, 30])
         var viaTagged: [Int] = []
         for x in tagged { viaTagged.append(x) }
         var viaRaw: [Int] = []
@@ -71,7 +71,7 @@ extension `Tagged+Sequence Tests`.`Tagged sequences preserve the underlying iter
         func sum<S: Swift.Sequence>(_ s: S) -> Int where S.Element == Int {
             s.reduce(0, +)
         }
-        let tagged: Tagged<Tag1, [Int]> = [1, 2, 3, 4]
+        let tagged = Tagged<Tag1, [Int]>(_unchecked: [1, 2, 3, 4])
         let plain: [Int] = [1, 2, 3, 4]
         #expect(sum(tagged) == sum(plain))
         #expect(sum(tagged) == 10)

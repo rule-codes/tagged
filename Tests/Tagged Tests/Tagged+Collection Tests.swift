@@ -25,14 +25,14 @@ extension `Tagged+Collection Tests`.`Tagged collections forward their underlying
 
     @Test
     func `startIndex and endIndex forward to Underlying`() {
-        let tagged: Tagged<Tag1, [Int]> = [10, 20, 30]
+        let tagged = Tagged<Tag1, [Int]>(_unchecked: [10, 20, 30])
         #expect(tagged.startIndex == 0)
         #expect(tagged.endIndex == 3)
     }
 
     @Test
     func `subscript forwards to Underlying`() {
-        let tagged: Tagged<Tag1, [Int]> = [10, 20, 30]
+        let tagged = Tagged<Tag1, [Int]>(_unchecked: [10, 20, 30])
         #expect(tagged[0] == 10)
         #expect(tagged[1] == 20)
         #expect(tagged[2] == 30)
@@ -40,7 +40,7 @@ extension `Tagged+Collection Tests`.`Tagged collections forward their underlying
 
     @Test
     func `index after forwards to Underlying`() {
-        let tagged: Tagged<Tag1, [Int]> = [10, 20]
+        let tagged = Tagged<Tag1, [Int]>(_unchecked: [10, 20])
         #expect(tagged.index(after: 0) == 1)
         #expect(tagged.index(after: 1) == 2)
     }
@@ -58,14 +58,14 @@ extension `Tagged+Collection Tests`.`Tagged collections forward their underlying
 
     @Test
     func `empty collection is empty`() {
-        let tagged: Tagged<Tag1, [Int]> = []
+        let tagged = Tagged<Tag1, [Int]>(_unchecked: [])
         #expect(tagged.isEmpty)
         #expect(tagged.first == nil)
     }
 
     @Test
     func `Tagged collections preserve a single element`() {
-        let tagged: Tagged<Tag1, [Int]> = [42]
+        let tagged = Tagged<Tag1, [Int]>(_unchecked: [42])
         #expect(tagged.count == 1)
         #expect(tagged.first == 42)
     }
@@ -75,7 +75,7 @@ extension `Tagged+Collection Tests`.`Tagged collections forward their underlying
 
     @Test
     func `Collection algorithms work via opt-in conformance`() {
-        let tagged: Tagged<Tag1, [Int]> = [3, 1, 4, 1, 5, 9, 2, 6]
+        let tagged = Tagged<Tag1, [Int]>(_unchecked: [3, 1, 4, 1, 5, 9, 2, 6])
         #expect(tagged.count == 8)
         #expect(tagged.first == 3)
         #expect(tagged.contains(4))
